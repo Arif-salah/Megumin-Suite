@@ -283,7 +283,7 @@ A huge thank you to everyone who has supported the project and helped keep devel
 
 Megumin Suite is free and always will be. If it's made your roleplays better, tossing a coffee my way or using my NanoGPT referral link helps keep the updates coming!
 
- **Discord:** [discord.gg/ansfSn9ed](https://discord.gg/ansfSn9ed)
+ **Discord:** [https://discord.gg/ansfSn9ed](https://discord.gg/KurtJVpRgw)
  **NanoGPT Referral:** [nano-gpt.com/r/rcwJx7hF](https://nano-gpt.com/r/rcwJx7hF)
  **PayPal:** `arifsalah10@gmail.com`
  **Crypto (LTC):** `LSjf1DczHxs3GEbkoMmi1UWH2GikmXDtis`
