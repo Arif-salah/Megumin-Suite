@@ -293,21 +293,29 @@ export function renderNpcBank(c) {
     // now on, which is what makes a rewind past this point remove it, exactly as it
     // would for one the scanner found here.
     $("#npc_btn_add").on("click", async function () {
+        const bank = localProfile.npcBank;
+        const chatId = getContext().chatId;
         const name = await askName("Name the new NPC", { ok: "Add" });
         if (!name) return;
+        const context = getContext();
+        if (context.chatId !== chatId || localProfile.npcBank !== bank) {
+            return toastr.warning("NPC not added. The chat or profile changed while you were entering the name.");
+        }
         const trimmed = name.trim();
 
-        if (!localProfile.npcBank.npcs) localProfile.npcBank.npcs = [];
-        const clash = localProfile.npcBank.npcs.find(n => (n.name || "").trim().toLowerCase() === trimmed.toLowerCase());
+        if (!bank.npcs) bank.npcs = [];
+        const clash = bank.npcs.find(n => (n.name || "").trim().toLowerCase() === trimmed.toLowerCase());
         if (clash) return toastr.warning(`"${trimmed}" is already in the bank.`);
 
-        const context = getContext();
-        const chat = context?.chat;
-        localProfile.npcBank.npcs.push(npcCreateRecord({
+        const chat = context.chat;
+        bank.npcs.push(npcCreateRecord({
             name: trimmed,
             messageIndex: (chat && chat.length > 0) ? chat.length - 1 : 0
         }));
-        saveProfileToMemory();
+        if (!saveProfileToMemory()) {
+            bank.npcs.pop();
+            return toastr.warning("NPC not added. The active profile changed. Check the chat before trying again.");
+        }
         renderNpcList();
         toastr.success(`"${trimmed}" added. Open the card to fill in the details.`);
     });

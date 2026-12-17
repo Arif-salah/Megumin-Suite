@@ -30,7 +30,7 @@ export function meguminActiveDataIdentity() {
 
 export function getCharacterKey() {
     const context = getContext();
-    const saveMode = extension_settings[extensionName]?.globalSettings?.saveMode || "chat";
+    const saveMode = extension_settings[extensionName]?.globalSettings?.saveMode;
     
     // Priority 1: Group chat
     if (context.groupId !== undefined && context.groupId !== null) { return `group_${context.groupId}`; }
@@ -128,7 +128,7 @@ export function getParentChatKey() {
 // Returns the profile level: 'chat', 'group', 'character', or 'global'
 export function getProfileLevel() {
     const context = getContext();
-    const saveMode = extension_settings[extensionName]?.globalSettings?.saveMode || "chat";
+    const saveMode = extension_settings[extensionName]?.globalSettings?.saveMode;
     
     // Group chat
     if (context.groupId !== undefined && context.groupId !== null) return 'group';
