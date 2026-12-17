@@ -339,7 +339,14 @@ jQuery(async () => {
             }
         });
 
-        $("body").on("click", "#ps_btn_save_close", function () { saveProfileToMemory(); $("#prompt-slot-modal-overlay").fadeOut(200); toastr.success("Saved.", "Megumin Suite"); });
+        $("body").on("click", "#ps_btn_save_close", function () {
+            if (!saveProfileToMemory()) {
+                toastr.warning("Not saved. The active profile changed. Check the chat before trying again.", "Megumin Suite");
+                return;
+            }
+            $("#prompt-slot-modal-overlay").fadeOut(200);
+            toastr.success("Saved.", "Megumin Suite");
+        });
 
         if (typeof eventSource !== 'undefined' && typeof event_types !== 'undefined') {
             eventSource.on(event_types.APP_READY, () => {
